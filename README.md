@@ -1,6 +1,6 @@
-# Antonio Mancini Website
+# Antonio Mancini Archive Website
 
-A static HTML website dedicated to Antonio Mancini (1852-1930), Italian Verismo painter and technical innovator.
+A comprehensive, scholarly static HTML website dedicated to **Antonio Mancini (1852-1930)**, the Italian Verismo painter and technical innovator.
 
 ## Website Structure
 
@@ -8,202 +8,104 @@ A static HTML website dedicated to Antonio Mancini (1852-1930), Italian Verismo 
 website/
 ├── index.html           # Home page with introduction and overview
 ├── biography.html       # Detailed chronological biography
-├── works.html          # Gallery of major works in museums
-├── technique.html      # Technical innovations (graticola, materials)
-├── bibliography.html   # Scholarly resources and research
-├── README.md           # This file
+├── works.html           # Gallery of major works in museums
+├── technique.html       # Technical innovations (graticola, materials)
+├── archive.html         # NEW: Primary sources and scholarly correspondence
+├── bibliography.html    # Scholarly resources and research
+├── CNAME                # Custom domain configuration (antoniomancini.com)
+├── README.md            # This file
 ├── css/
-│   └── style.css       # Main stylesheet
-├── images/            # Artwork images and photos
-│   └── front_portrait.png
-└── js/                # JavaScript (for future enhancements)
+│   └── style.css        # Main stylesheet (including Lightbox styles)
+├── documents/           # Archival transcriptions, analyses, and PNGs
+├── images/              # Site assets and primary artwork images
+└── js/
+    └── archive.js       # Lightbox functionality for the Archive page
 ```
 
 ## Pages Overview
 
 ### 1. Home (index.html)
-- Introduction to Mancini's life and significance
-- Key achievements timeline
-- Artistic significance overview
-- Entry point for visitors
+- Introduction and significance of Mancini's work.
+- Key achievements timeline (1864-1929).
 
 ### 2. Biography (biography.html)
-- Comprehensive chronological life story
-- Birth through death (1852-1930)
-- Organized by life periods with timeline styling
-- Personal character and relationships
+- Full chronological life story from birth to legacy.
+- Deep dive into his friendship with John Singer Sargent and Dutch patronage.
 
 ### 3. Works (works.html)
-- Gallery of major works in museum collections
-- Organized chronologically
-- Museum locations and provenance
-- Currently text-based (ready for image additions)
+- Curated gallery of paintings in major international museums.
+- High-resolution images and provenance details.
 
 ### 4. Technique (technique.html)
-- The graticola (grid) method explained
-- Impasto technique evolution
-- Material experimentation (embedded objects)
-- Relationship to artistic movements
+- Technical breakdown of the *graticola* (grid) method.
+- Analysis of material experimentation and impasto evolution.
 
-### 5. Bibliography (bibliography.html)
-- Comprehensive scholarly resources
-- Organized by type (monographs, catalogs, articles)
-- Digital resources and archives
-- Research gaps and opportunities
+### 5. Archive (archive.html) - *New Feature*
+- **Primary Sources:** Diplomatic transcriptions and scholarly translations of key letters.
+- **Mancini Network:** Correspondence involving Jozef Israëls, Thérèse Schwartze, and H.W. Mesdag.
+- **Interactive Lightbox:** Clicking archival items opens an overlay with detailed analysis and transcriptions.
+- **Credits:** All archival PNGs credited to the **Rijksmuseum, Amsterdam**.
 
-## Content Sources
+### 6. Bibliography (bibliography.html)
+- Comprehensive list of monographs, catalogs, and articles.
 
-All content compiled from verified sources in:
-- `../MASTER_CONTENT.md` - Consolidated verified facts
-- `../VERIFICATION_NEEDED.md` - Conflicts requiring resolution
-- `../antoniomancini-site.pdf` - Original research materials
-- `../research_1.txt` and `../research_2.txt` - Background research
+## How to Post / Deploy
 
-## Design Features
+Since this is a static site, it can be hosted on any modern web platform.
 
-### Current Implementation
-- Clean, academic design
-- Responsive layout (mobile-friendly)
-- Sticky navigation header
-- Timeline styling for biography
-- Grid layout for gallery (ready for images)
-- Professional color scheme (dark blue, brown, gold accents)
+### Option 1: GitHub Pages (Recommended)
+1. Push this repository to a GitHub account.
+2. In the repository **Settings** → **Pages**:
+   - Set the source to the `main` (or `master`) branch.
+   - GitHub will detect the `CNAME` file and automatically configure `antoniomancini.com`.
+   - Ensure "HTTPS" is enforced.
 
-### Typography
-- Georgia serif font for readability
-- Clear hierarchy with styled headings
-- Justified text for scholarly appearance
+### Option 2: Netlify (Recommended for ease of use)
 
-### Color Palette
-```css
-Primary: #2c3e50 (dark blue-gray)
-Secondary: #8b4513 (saddle brown)
-Accent: #c9a063 (gold)
-Background: #fff (white)
-Light Gray: #f4f4f4 (for sections)
-```
+There are two main ways to deploy to Netlify:
 
-## How to View Locally
+#### Method A: Netlify Drop (Quickest)
+1. Log in to your [Netlify Dashboard](https://app.netlify.com/).
+2. Drag and drop the entire `website/` folder directly into the **"Drag and drop your site folder here"** area.
+3. Your site will be live on a temporary URL (e.g., `random-name.netlify.app`).
 
-### Option 1: Direct File Opening
-1. Navigate to `/home/q/Documents/ART/web_material/mancini/website/`
-2. Double-click `index.html`
-3. Opens in your default web browser
+#### Method B: GitHub Integration (Continuous Deployment)
+1. Push your code to a GitHub repository.
+2. On Netlify, click **"Add new site"** → **"Import an existing project"**.
+3. Connect your GitHub account and select this repository.
+4. Set the "Base directory" to `.` (the root) and leave the "Build command" empty.
+5. Every time you push to GitHub, Netlify will automatically update the website.
 
-### Option 2: Local Server (Recommended)
+#### Configuring the Custom Domain (antoniomancini.com)
+1. In your Netlify site dashboard, go to **"Domain settings"** → **"Add custom domain"**.
+2. Enter `antoniomancini.com`.
+3. Netlify will detect the existing `CNAME` and provide DNS records (usually 4 Name Servers).
+4. Go to your domain registrar (where you bought the domain) and update the **Name Servers** to the ones provided by Netlify.
+5. **Wait for propagation:** It can take up to 24 hours for the new domain to point to Netlify.
+6. Enable **IPv6** and **Automatic TLS (SSL)** in the Netlify settings to ensure the site is secure (HTTPS).
+
+### Option 3: Traditional FTP/SFTP
+1. Upload the entire contents of the `website/` folder to your web server's root directory (e.g., `public_html`).
+
+## Local Development & Testing
+
+### View Locally
+Double-click `index.html` or use a local server:
 ```bash
-cd /home/q/Documents/ART/web_material/mancini/website
 python3 -m http.server 8000
 ```
-Then visit: http://localhost:8000
 
-### Option 3: VS Code Live Server
-1. Open website folder in VS Code
-2. Install "Live Server" extension
-3. Right-click `index.html` → "Open with Live Server"
+### Lightbox Testing
+The Archive page requires `js/archive.js` and `css/style.css` to be present. Ensure JavaScript is enabled in your browser to view the interactive analysis.
 
-## Next Steps
+## Content & Design
 
-### Phase 1: Add Images ✓ Ready
-The Works page is structured to receive artwork images from the PDF:
-1. Extract images from `../antoniomancini-site.pdf`
-2. Save as JPG/PNG in `images/` directory
-3. Update `<img>` tags in works.html
-4. Recommended naming: `work-title-year.jpg`
-
-Example:
-```html
-<div class="artwork-card">
-    <img src="images/saltimbanco-1879.jpg" alt="Il Saltimbanco, 1879">
-    <div class="artwork-info">
-        ...
-    </div>
-</div>
-```
-
-### Phase 2: Resolve Content Conflicts
-Before final publication, address conflicts in `../VERIFICATION_NEEDED.md`:
-- Asylum dates (1879 vs 1881)
-- Brother Giovanni existence
-- "After the Duel" location
-- Il Saltimbanco date variations
-- Obtain Virno 2019 Catalogue Raisonné
-
-### Phase 3: Domain Deployment
-When ready to publish:
-1. Choose hosting (GitHub Pages, Netlify, traditional web hosting)
-2. Update absolute URLs if needed
-3. Add domain name to hosting service
-4. Consider adding:
-   - Contact form
-   - Search functionality
-   - Image galleries with lightbox
-   - Social media integration
-
-### Phase 4: Dynamic Enhancements (Future)
-Potential additions:
-- JavaScript image gallery/lightbox
-- Search functionality
-- Interactive timeline
-- Commenting system for scholars
-- Newsletter signup
-- Multi-language support (Italian translation)
-
-## Content Quality Notes
-
-### ✓ Verified Content (Safe to Publish)
-- Birth/death dates and locations
-- Parents' names and professions
-- Naples Academy admission (age 12)
-- Major teachers (Morelli, Palizzi, Lista)
-- Friendship with Gemito and Sargent
-- Mesdag contract and collection
-- Technical innovations (graticola, materials)
-- Major museum holdings
-
-### ⚠️ Needs Verification Before Final Publication
-- Exact asylum dates (chronological conflict)
-- Sibling information (contradictory sources)
-- Some artwork locations
-- Paris trip timeline details
-- Late period political involvement
-
-See `../VERIFICATION_NEEDED.md` for complete list.
-
-## File Maintenance
-
-### To Update Content
-1. Edit HTML files directly
-2. Use `MASTER_CONTENT.md` as authoritative source
-3. Maintain consistent formatting and style
-4. Update footer copyright year if needed
-
-### To Modify Design
-1. Edit `css/style.css`
-2. Test on multiple screen sizes
-3. Check mobile responsiveness
-4. Verify browser compatibility
-
-## Browser Compatibility
-
-Tested and compatible with:
-- Chrome/Chromium (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-Uses standard HTML5/CSS3, no special requirements.
-
-## License
-
-Content compiled from scholarly sources and public domain materials.
-Check individual image copyrights before commercial use.
-
-## Contact / Attribution
-
-Website developed: 2025
-Based on research materials compiled in `/home/q/Documents/ART/web_material/mancini/`
+- **Typography:** Georgia serif for an academic, authoritative feel.
+- **Color Palette:**
+  - Primary: `#2c3e50` (Dark Navy)
+  - Secondary: `#8b4513` (Saddle Brown)
+  - Accent: `#c9a063` (Gold)
+- **Archive Credits:** Archival materials are sourced from the **Rijksprentenkabinet, Rijksmuseum Amsterdam**.
 
 ---
-
-**Status:** Static site ready for local viewing and testing. Image integration and conflict resolution recommended before public deployment.
+**Status:** Substantially complete. Archive feature implemented with interactive lightbox and academic translations. Ready for deployment to `antoniomancini.com`.
