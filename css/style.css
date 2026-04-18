@@ -392,10 +392,25 @@ footer {
     font-weight: bold;
 }
 
-.note {
-    background: #fff3cd;
-    border-left: 4px solid #ffc107;
-    padding: 1rem;
-    margin: 1rem 0;
-    font-size: 0.95rem;
+/* Card-specific Language Switch */
+.lang-switch-btn {
+    background: var(--accent);
+    color: var(--primary-color);
+    border: none;
+    padding: 0.2rem 0.6rem;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    transition: background 0.3s;
+    margin-left: 1rem;
+}
+
+.lang-switch-btn:hover {
+    background: #b88d4d;
+}
+
+[data-lang-content] {
+    transition: opacity 0.3s;
 }

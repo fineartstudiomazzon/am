@@ -1,0 +1,26 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project-specific non-site files
+Screenshot from *.png
+LAUNCH_CHECKLIST.md
+google-ads-placeholder.html
+
+# Source archival documents (content is already in archive.html)
+documents/*.html
+
+# Unused or redundant image source files
+images/Nineteenth-Century Italian Master.png
+images/headofagirl.jpg
+images/onajourney.jpg
+images/rosina.jpg
+images/rosina.avif
+images/schoolboy.jpg
+images/selfportrait.jpg
+images/verita.jpeg
