@@ -414,3 +414,172 @@ footer {
 [data-lang-content] {
     transition: opacity 0.3s;
 }
+
+/* News page: main column + market ledger in the margin */
+.news-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 3rem;
+    align-items: start;
+}
+
+.news-item {
+    margin-bottom: 2.5rem;
+}
+
+.news-item h3 {
+    margin-top: 0.25rem;
+}
+
+.news-status {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.news-meta {
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+}
+
+.news-source,
+.news-updated {
+    font-size: 0.85rem;
+    color: #666;
+    text-align: left;
+}
+
+.news-main a,
+.market-ledger a {
+    color: var(--secondary-color);
+}
+
+.market-ledger {
+    position: sticky;
+    top: 6rem;
+    background: var(--light-gray);
+    border-top: 3px solid var(--secondary-color);
+    padding: 1.25rem 1.25rem 0.5rem;
+    font-size: 0.85rem;
+}
+
+.market-ledger h2 {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.ledger-note {
+    font-size: 0.75rem;
+    color: #777;
+    font-style: italic;
+    text-align: left;
+}
+
+.ledger-list {
+    list-style: none;
+}
+
+.ledger-row {
+    padding: 0.75rem 0;
+    border-bottom: 1px dotted #c8c8c8;
+}
+
+.ledger-row:last-child {
+    border-bottom: none;
+}
+
+.ledger-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.ledger-date {
+    color: #777;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.ledger-price {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ledger-price.is-undisclosed {
+    font-weight: normal;
+    font-style: italic;
+    color: #999;
+    font-size: 0.75rem;
+}
+
+.ledger-title {
+    color: var(--text-color);
+    margin: 0.15rem 0;
+}
+
+.ledger-meta {
+    font-size: 0.72rem;
+    color: #777;
+    line-height: 1.4;
+}
+
+/* Estimate band: shaded range = estimate, dot = result */
+.ledger-band {
+    position: relative;
+    height: 10px;
+    margin: 0.5rem 0 0.2rem;
+    border-bottom: 1px solid #bbb;
+}
+
+.band-range {
+    position: absolute;
+    left: var(--lo);
+    width: calc(var(--hi) - var(--lo));
+    top: 2px;
+    bottom: 0;
+    background: rgba(201, 160, 99, 0.45);
+}
+
+.band-sold {
+    position: absolute;
+    left: var(--sold);
+    top: 1px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+}
+
+.ledger-band-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #777;
+    margin-bottom: 0.2rem;
+}
+
+.ledger-band-legend .is-above {
+    color: var(--secondary-color);
+}
+
+@media (max-width: 900px) {
+    .news-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .market-ledger {
+        position: static;
+    }
+}
